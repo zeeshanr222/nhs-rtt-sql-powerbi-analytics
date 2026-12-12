@@ -1,0 +1,19 @@
+pathway_id,patient_id,gp_practice_code,imd_decile,specialty,referral_date,first_seen_date,treatment_start_date,status,clock_stop_reason,wait_days
+RTT-1001,1,W97001,3,Cardiology,2026-09-20,2026-10-12,,Active,Active Clock,82
+RTT-1002,3,W97002,2,Cardiology,2026-06-15,2026-07-20,,Active,Active Clock,179
+RTT-1003,5,W97001,7,Cardiology,2026-10-25,2026-11-10,2026-12-01,Closed,First Definitive Treatment,37
+RTT-1004,6,W97003,4,Orthopaedics,2025-11-01,2026-01-14,,Active,Active Clock,405
+RTT-1005,7,W97002,1,Orthopaedics,2026-07-01,2026-08-18,,Active,Active Clock,163
+RTT-1006,8,W97004,5,Orthopaedics,2026-10-01,2026-10-28,,Active,Active Clock,71
+RTT-1007,9,W97003,2,Orthopaedics,2026-05-10,2026-06-22,2026-10-15,Closed,First Definitive Treatment,158
+RTT-1008,10,W97004,8,Oncology,2026-11-12,2026-11-19,2026-11-28,Closed,First Definitive Treatment,16
+RTT-1009,11,W97001,3,Oncology,2026-10-30,2026-11-14,,Active,Active Clock,42
+RTT-1010,12,W97002,Unknown,Oncology,2026-11-18,2026-12-02,,Active,Active Clock,23
+RTT-1011,1,W97001,3,Ophthalmology,2026-06-20,2026-08-02,,Active,Active Clock,174
+RTT-1012,3,W97002,2,Ophthalmology,2026-10-10,2026-11-05,,Active,Active Clock,62
+RTT-1013,6,W97003,4,Ophthalmology,2026-08-01,2026-09-12,2026-11-20,Closed,Patient Declined Treatment,111
+RTT-1014,8,W97004,5,Gastroenterology,2026-07-14,2026-09-01,,Active,Active Clock,150
+RTT-1015,9,W97003,2,Gastroenterology,2026-11-01,2026-11-25,,Active,Active Clock,40
+RTT-1016,11,W97001,3,Gastroenterology,2026-04-01,2026-05-19,,Active,Active Clock,254
+RTT-1017,5,W97001,7,Cardiology,2026-11-20,,,Active,Active Clock,21
+RTT-1018,12,W97002,Unknown,Orthopaedics,2026-09-01,2026-10-03,2026-11-29,Closed,First Definitive Treatment,89

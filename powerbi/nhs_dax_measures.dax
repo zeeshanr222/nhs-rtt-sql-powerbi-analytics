@@ -1,0 +1,117 @@
+// ============================================================================
+// NHS Trust RTT, A&E Performance & Star Schema DAX Measure Library (16 Measures)
+// Model: DimDate (1:*) -> FactRTT & FactED <- DimGP (1:*)
+// ============================================================================
+
+// 01. Explicit Measure (Never use implicit column counts)
+Total Pathways = COUNTROWS(FactRTT)
+
+// 02. Active Backlog Pathways
+Active Pathways =
+CALCULATE(
+    COUNTROWS(FactRTT),
+    FactRTT[status] = "Active"
+)
+
+// 03. Within 18-Week Standard (<= 126 Days)
+Within 18W Active =
+CALCULATE(
+    COUNTROWS(FactRTT),
+    FactRTT[status] = "Active",
+    FactRTT[wait_days] <= 126
+)
+
+// 04. Statutory NHS 18-Week RTT Compliance % (Zero-Safe Division, Target >= 92%)
+RTT Compliance % =
+VAR ActiveTotal = [Active Pathways]
+VAR Within18W = [Within 18W Active]
+RETURN
+DIVIDE(Within18W, ActiveTotal, 0)
+
+// 05. 52+ Week Long-Waiter Alert (>= 364 Days)
+Breach 52+ Weeks =
+CALCULATE(
+    COUNTROWS(FactRTT),
+    FactRTT[status] = "Active",
+    FactRTT[wait_days] >= 364
+)
+
+// 06. Specialty Share of Total Active Backlog
+Share of Backlog % =
+DIVIDE(
+    [Active Pathways],
+    CALCULATE([Active Pathways], REMOVEFILTERS(FactRTT[specialty])),
+    0
+)
+
+// 07. Mean Active Waiting Days
+Avg Active Wait =
+CALCULATE(
+    AVERAGE(FactRTT[wait_days]),
+    FactRTT[status] = "Active"
+)
+
+// 08. Unique Waiting Patients (Prevents Double-Counting Multi-Pathway Headcounts)
+Distinct Waiting Patients =
+CALCULATE(
+    DISTINCTCOUNT(FactRTT[patient_id]),
+    FactRTT[status] = "Active"
+)
+
+// 09. Emergency Department 4-Hour Target Compliance (<= 240 Minutes)
+ED 4Hr Compliance % =
+DIVIDE(
+    CALCULATE(COUNTROWS(FactED), FactED[total_ed_mins] <= 240),
+    COUNTROWS(FactED),
+    0
+)
+
+// 10. Cumulative Excess Days Past 18 Weeks (Row Context Iterator)
+Excess Breach Days =
+SUMX(
+    FILTER(
+        FactRTT,
+        FactRTT[status] = "Active" && FactRTT[wait_days] > 126
+    ),
+    FactRTT[wait_days] - 126
+)
+
+// 11. Specialty Backlog Priority Rank
+Specialty Rank =
+RANKX(
+    ALL(FactRTT[specialty]),
+    [Active Pathways],
+    ,
+    DESC,
+    Dense
+)
+
+// 12. Year-to-Date Referrals
+YTD Referrals = TOTALYTD([Total Pathways], DimDate[Date])
+
+// 13. Prior Year Referrals Comparison
+Prior Year Referrals =
+CALCULATE(
+    [Total Pathways],
+    SAMEPERIODLASTYEAR(DimDate[Date])
+)
+
+// 14. Dynamic RAG Traffic-Light Status for Conditional Formatting
+RAG Status =
+SWITCH(
+    TRUE(),
+    [RTT Compliance %] >= 0.92, "Green",
+    [RTT Compliance %] >= 0.75, "Amber",
+    "Red"
+)
+
+// 15. Role-Playing Calendar Edge Activation (First Seen Date)
+Pathways First Seen =
+CALCULATE(
+    COUNTROWS(FactRTT),
+    USERELATIONSHIP(FactRTT[first_seen_date], DimDate[Date])
+)
+
+// 16. Interactive Dashboard Slicer Header
+Dynamic Title =
+SELECTEDVALUE(FactRTT[specialty], "All Trust Specialties") & " — RTT Performance"

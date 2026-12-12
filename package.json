@@ -1,0 +1,11 @@
+{
+  "name": "nhs-rtt-sql-powerbi-analytics",
+  "version": "1.0.0",
+  "type": "module",
+  "description": "End-to-end NHS 18-Week RTT, A&E 4-Hour Performance, and Clinical Trial QA Portfolio built in SQL (SQLite) and Power BI DAX.",
+  "scripts": {
+    "build": "node src/db_setup.mjs",
+    "test": "node verify_portfolio.mjs"
+  },
+  "author": "Dr. Muhammad Zeeshan Raza (MBBS, MSc Data Science & Analytics)"
+}
